@@ -24,6 +24,8 @@ class Client
     const HORARO_BASEPATH = "/-/api/v1/";
     /** @var string The mimetype expected for return values. Will be used in the "Accept" header. */
     const RETURN_MIMETYPE = "application/json";
+    /** @var string The client version */
+    const VERSION = "1.3";
 
     /** @var CurlMultiHandle Multi curl resource, for async requests */
     protected $multiCurl;
@@ -310,6 +312,7 @@ class Client
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_CUSTOMREQUEST => "GET",
                 CURLOPT_HEADER => true,
+                CURLOPT_USERAGENT => "horaro-php-client/" . self::VERSION,
                 CURLOPT_HTTPHEADER => [
                     "Accept: " . self::RETURN_MIMETYPE
                 ]
